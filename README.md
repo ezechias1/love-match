@@ -33,13 +33,17 @@ Built with **vanilla HTML, CSS, and JavaScript** - no frameworks, no libraries, 
 - Vanilla JavaScript (Canvas API, Web Share API)
 - No build tools, no npm, no frameworks
 
+## Live Demo
+
+**https://love-match-brown.vercel.app**
+
 ## Run Locally
 
 Just open `index.html` in your browser. That's it.
 
 ## Deploy
 
-Ready to deploy on Vercel, Netlify, or any static hosting - just push and go.
+Deployed on Vercel. Push to GitHub and run `vercel --prod` to redeploy.
 
 ## Disclaimer
 
