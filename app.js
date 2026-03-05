@@ -1,59 +1,80 @@
-// Floating hearts background
-(function createFloatingHearts() {
-    var container = document.getElementById('bgHearts');
-    for (var i = 0; i < 20; i++) {
-        var heart = document.createElement('span');
-        heart.className = 'heart';
-        heart.textContent = '\u2764';
-        heart.style.left = Math.random() * 100 + '%';
-        heart.style.fontSize = (12 + Math.random() * 18) + 'px';
-        heart.style.animationDuration = (8 + Math.random() * 12) + 's';
-        heart.style.animationDelay = (Math.random() * 10) + 's';
-        container.appendChild(heart);
+// Particle canvas background
+(function initParticles() {
+    var canvas = document.getElementById('particleCanvas');
+    var ctx = canvas.getContext('2d');
+    var particles = [];
+    var mouseX = -1000, mouseY = -1000;
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
     }
-})();
+    resize();
+    window.addEventListener('resize', resize);
 
-// Add SVG gradient for the ring (needs to be in the SVG)
-(function addRingGradient() {
-    var svg = document.querySelector('.ring');
-    if (!svg) return;
-    var defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-    var grad = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
-    grad.setAttribute('id', 'ringGradient');
-    var stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
-    stop1.setAttribute('offset', '0%');
-    stop1.setAttribute('stop-color', '#e74c6f');
-    var stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
-    stop2.setAttribute('offset', '100%');
-    stop2.setAttribute('stop-color', '#f7a1b5');
-    grad.appendChild(stop1);
-    grad.appendChild(stop2);
-    defs.appendChild(grad);
-    svg.insertBefore(defs, svg.firstChild);
-})();
+    document.addEventListener('mousemove', function(e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
 
-// Zodiac compatibility matrix
-var zodiacCompat = {
-    'Aries':       { 'Aries': 50, 'Taurus': 38, 'Gemini': 83, 'Cancer': 42, 'Leo': 97, 'Virgo': 63, 'Libra': 85, 'Scorpio': 50, 'Sagittarius': 93, 'Capricorn': 47, 'Aquarius': 78, 'Pisces': 67 },
-    'Taurus':      { 'Aries': 38, 'Taurus': 65, 'Gemini': 33, 'Cancer': 97, 'Leo': 73, 'Virgo': 90, 'Libra': 65, 'Scorpio': 88, 'Sagittarius': 30, 'Capricorn': 97, 'Aquarius': 58, 'Pisces': 85 },
-    'Gemini':      { 'Aries': 83, 'Taurus': 33, 'Gemini': 60, 'Cancer': 65, 'Leo': 88, 'Virgo': 68, 'Libra': 93, 'Scorpio': 28, 'Sagittarius': 60, 'Capricorn': 68, 'Aquarius': 85, 'Pisces': 53 },
-    'Cancer':      { 'Aries': 42, 'Taurus': 97, 'Gemini': 65, 'Cancer': 75, 'Leo': 35, 'Virgo': 90, 'Libra': 43, 'Scorpio': 94, 'Sagittarius': 53, 'Capricorn': 83, 'Aquarius': 27, 'Pisces': 98 },
-    'Leo':         { 'Aries': 97, 'Taurus': 73, 'Gemini': 88, 'Cancer': 35, 'Leo': 60, 'Virgo': 35, 'Libra': 97, 'Scorpio': 58, 'Sagittarius': 93, 'Capricorn': 35, 'Aquarius': 68, 'Pisces': 38 },
-    'Virgo':       { 'Aries': 63, 'Taurus': 90, 'Gemini': 68, 'Cancer': 90, 'Leo': 35, 'Virgo': 65, 'Libra': 68, 'Scorpio': 88, 'Sagittarius': 48, 'Capricorn': 95, 'Aquarius': 30, 'Pisces': 88 },
-    'Libra':       { 'Aries': 85, 'Taurus': 65, 'Gemini': 93, 'Cancer': 43, 'Leo': 97, 'Virgo': 68, 'Libra': 75, 'Scorpio': 35, 'Sagittarius': 73, 'Capricorn': 55, 'Aquarius': 90, 'Pisces': 88 },
-    'Scorpio':     { 'Aries': 50, 'Taurus': 88, 'Gemini': 28, 'Cancer': 94, 'Leo': 58, 'Virgo': 88, 'Libra': 35, 'Scorpio': 58, 'Sagittarius': 28, 'Capricorn': 95, 'Aquarius': 73, 'Pisces': 97 },
-    'Sagittarius': { 'Aries': 93, 'Taurus': 30, 'Gemini': 60, 'Cancer': 53, 'Leo': 93, 'Virgo': 48, 'Libra': 73, 'Scorpio': 28, 'Sagittarius': 58, 'Capricorn': 60, 'Aquarius': 90, 'Pisces': 63 },
-    'Capricorn':   { 'Aries': 47, 'Taurus': 97, 'Gemini': 68, 'Cancer': 83, 'Leo': 35, 'Virgo': 95, 'Libra': 55, 'Scorpio': 95, 'Sagittarius': 60, 'Capricorn': 75, 'Aquarius': 68, 'Pisces': 88 },
-    'Aquarius':    { 'Aries': 78, 'Taurus': 58, 'Gemini': 85, 'Cancer': 27, 'Leo': 68, 'Virgo': 30, 'Libra': 90, 'Scorpio': 73, 'Sagittarius': 90, 'Capricorn': 68, 'Aquarius': 45, 'Pisces': 45 },
-    'Pisces':      { 'Aries': 67, 'Taurus': 85, 'Gemini': 53, 'Cancer': 98, 'Leo': 38, 'Virgo': 88, 'Libra': 88, 'Scorpio': 97, 'Sagittarius': 63, 'Capricorn': 88, 'Aquarius': 45, 'Pisces': 60 }
-};
+    for (var i = 0; i < 60; i++) {
+        particles.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            size: Math.random() * 2 + 0.5,
+            opacity: Math.random() * 0.3 + 0.05,
+            color: Math.random() > 0.5 ? '255,107,157' : '196,77,255'
+        });
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = canvas.width;
+            if (p.x > canvas.width) p.x = 0;
+            if (p.y < 0) p.y = canvas.height;
+            if (p.y > canvas.height) p.y = 0;
+
+            // Glow near mouse
+            var dx = p.x - mouseX;
+            var dy = p.y - mouseY;
+            var dist = Math.sqrt(dx * dx + dy * dy);
+            var glow = dist < 150 ? (1 - dist / 150) * 0.5 : 0;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(' + p.color + ',' + (p.opacity + glow) + ')';
+            ctx.fill();
+
+            // Draw connections
+            for (var j = i + 1; j < particles.length; j++) {
+                var p2 = particles[j];
+                var d = Math.sqrt((p.x - p2.x) ** 2 + (p.y - p2.y) ** 2);
+                if (d < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.strokeStyle = 'rgba(' + p.color + ',' + (0.06 * (1 - d / 120)) + ')';
+                    ctx.stroke();
+                }
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+    animate();
+})();
 
 // Personality compatibility
 function personalityScore(p1, p2) {
     if (p1 === p2 && p1 === 'Ambivert') return 80;
     if (p1 === p2) return 65;
     if ((p1 === 'Introvert' && p2 === 'Extrovert') || (p1 === 'Extrovert' && p2 === 'Introvert')) return 75;
-    return 85; // ambivert + anything else
+    return 85;
 }
 
 // Love language compatibility
@@ -89,18 +110,34 @@ function interestScore(i1, i2) {
 function valuesScore(v1, v2) {
     if (v1 === v2) return 95;
     var compatible = {
-        'Family': ['Loyalty', 'Stability'],
+        'Family': ['Loyalty', 'Stability', 'Church'],
         'Career': ['Freedom', 'Adventure'],
         'Freedom': ['Adventure', 'Career'],
-        'Loyalty': ['Family', 'Stability'],
+        'Loyalty': ['Family', 'Stability', 'Church'],
         'Adventure': ['Freedom', 'Career'],
-        'Stability': ['Family', 'Loyalty']
+        'Stability': ['Family', 'Loyalty', 'Church'],
+        'Church': ['Family', 'Loyalty', 'Stability']
     };
     if (compatible[v1] && compatible[v1].indexOf(v2) !== -1) return 78;
     return 40;
 }
 
-// Name chemistry - simple hash-based bonus
+// Conflict style compatibility
+function conflictScore(c1, c2) {
+    if (c1 === c2) return 85;
+    var good = {
+        'Talk it out': ['Compromise quickly'],
+        'Compromise quickly': ['Talk it out'],
+        'Need space first': ['Compromise quickly', 'Talk it out'],
+        'Avoid conflict': ['Compromise quickly']
+    };
+    if (good[c1] && good[c1].indexOf(c2) !== -1) return 75;
+    if (c1 === 'Avoid conflict' && c2 === 'Avoid conflict') return 40;
+    if ((c1 === 'Talk it out' && c2 === 'Avoid conflict') || (c1 === 'Avoid conflict' && c2 === 'Talk it out')) return 35;
+    return 55;
+}
+
+// Name chemistry
 function nameChemistry(n1, n2) {
     var combined = (n1 + n2).toLowerCase().replace(/\s/g, '');
     var hash = 0;
@@ -108,7 +145,7 @@ function nameChemistry(n1, n2) {
         hash = ((hash << 5) - hash) + combined.charCodeAt(i);
         hash = hash & hash;
     }
-    return Math.abs(hash % 30) + 35; // 35-64 range
+    return Math.abs(hash % 30) + 35;
 }
 
 // Age gap factor
@@ -122,59 +159,68 @@ function ageGapFactor(dob1, dob2) {
     return 0.8;
 }
 
+// Verdict text
+function getVerdict(score, name1, name2) {
+    if (score >= 85) return name1 + ' and ' + name2 + ' are a match written in the stars. This kind of connection is exceptionally rare.';
+    if (score >= 70) return 'There\'s real magic between ' + name1 + ' and ' + name2 + '. This relationship has all the ingredients for lasting love.';
+    if (score >= 55) return name1 + ' and ' + name2 + ' have genuine chemistry, but it\'ll take work. The spark is there \u2014 the question is whether both are willing to fan it.';
+    if (score >= 40) return 'There\'s some attraction between ' + name1 + ' and ' + name2 + ', but the compatibility gaps are real. Enjoy the ride, but keep expectations grounded.';
+    return name1 + ' and ' + name2 + ' might connect better as friends. Not every bond needs to be romantic to be meaningful.';
+}
+
 // Prediction engine
 function getPrediction(totalScore) {
     if (totalScore >= 85) {
         return {
             icon: '\uD83D\uDC8D',
             outcome: 'Marriage Material',
-            description: 'This is a once-in-a-lifetime connection. You two have the kind of chemistry and compatibility that leads to a deep, lasting love. Wedding bells are in your future.',
-            duration: 'A lifetime together. This is the real deal - expect to grow old side by side.',
-            advice: 'Don\'t overthink it. This connection is rare. Be open, be honest, and let things flow naturally. You\'ve found something special.'
+            description: 'This is a once-in-a-lifetime connection. The chemistry, values, and emotional compatibility all point to a deep, lasting love that could lead to forever.',
+            duration: 'A lifetime together. This is the kind of love people write songs about. Expect to grow old side by side, building something beautiful.',
+            advice: 'Don\'t overthink it. This connection is rare and real. Be vulnerable, be honest, and let things unfold naturally. You\'ve found something most people spend a lifetime searching for.'
         };
     }
     if (totalScore >= 70) {
         return {
             icon: '\u2764\uFE0F',
             outcome: 'Strong Relationship',
-            description: 'You two have serious potential. There\'s real compatibility here - with effort and communication, this could turn into something beautiful and lasting.',
-            duration: 'Several years to decades. With commitment, this could easily become permanent.',
-            advice: 'Communication is your superpower. Keep talking, keep listening, and don\'t let small misunderstandings build up. You have a strong foundation.'
+            description: 'Serious potential here. Your compatibility is strong across multiple dimensions. With effort and open communication, this could turn into something truly beautiful.',
+            duration: 'Several years to decades. With mutual commitment and growth, this relationship has the foundation to become permanent.',
+            advice: 'Communication is your superpower. Keep the conversations going \u2014 the real ones, not just the easy ones. You have a strong foundation, so don\'t be afraid to build on it.'
         };
     }
     if (totalScore >= 55) {
         return {
             icon: '\uD83D\uDD25',
             outcome: 'Passionate but Challenging',
-            description: 'There\'s definite attraction and spark here, but you\'ll face some real challenges. The passion is there - the question is whether you can navigate your differences.',
-            duration: '1-4 years. Could last longer if both partners are willing to work on the relationship.',
-            advice: 'Focus on understanding your differences rather than trying to change each other. Compromise will be key. The spark is there - just tend the flame carefully.'
+            description: 'The attraction is real and the spark is undeniable, but you\'ll face some genuine challenges. Your differences can either break you or make you stronger.',
+            duration: '1\u20134 years is likely, but could become permanent if both partners commit to understanding each other\'s differences.',
+            advice: 'Stop trying to change each other. Learn to love your differences instead. When conflict comes (and it will), choose curiosity over criticism. The passion is worth fighting for.'
         };
     }
     if (totalScore >= 40) {
         return {
             icon: '\uD83C\uDF19',
             outcome: 'Short-term Romance',
-            description: 'You might have a fun, exciting ride together, but long-term compatibility is a challenge. Enjoy the moment, but keep your expectations in check.',
-            duration: '3-12 months. Fun while it lasts, but may naturally fade.',
-            advice: 'Enjoy the present without pressuring the future. If it\'s meant to be more, it will grow naturally. If not, appreciate the experience.'
+            description: 'You\'ll have exciting moments together, but long-term compatibility is a real challenge. This might be a chapter, not the whole book \u2014 and that\'s okay.',
+            duration: '3\u201312 months of excitement. It\'ll be fun while it lasts, but may naturally fade as initial chemistry wears off.',
+            advice: 'Enjoy the present without pressuring the future. Not every relationship needs to last forever to be meaningful. Take the lessons and the memories with you.'
         };
     }
     return {
-        icon: '\uD83D\uDCA8',
+        icon: '\uD83E\uDD1D',
         outcome: 'Better as Friends',
-        description: 'The romantic compatibility is low, but that doesn\'t mean there\'s no connection. You might be better off as close friends who truly appreciate each other.',
-        duration: 'As a romance: a few weeks to months. As friends: potentially forever.',
-        advice: 'Don\'t force what isn\'t there romantically. Sometimes the best relationships aren\'t romantic ones. Value the connection for what it is.'
+        description: 'The romantic compatibility is low, but that doesn\'t mean there\'s no connection. Sometimes the strongest bonds aren\'t romantic ones.',
+        duration: 'As a romance: weeks to a few months. As friends: potentially a lifetime of genuine connection and support.',
+        advice: 'Don\'t force what isn\'t there romantically. A great friendship can be just as fulfilling. Value this connection for what it actually is, not what you wish it was.'
     };
 }
 
-// Show loading animation
+// Loading animation
 function showLoading() {
     var overlay = document.createElement('div');
     overlay.className = 'loading-overlay';
     overlay.id = 'loadingOverlay';
-    overlay.innerHTML = '<div class="loading-hearts"><span>\u2764</span><span>\u2764</span><span>\u2764</span></div><p class="loading-text">Calculating your love compatibility...</p>';
+    overlay.innerHTML = '<div class="loading-ring"></div><p class="loading-text">Analyzing your compatibility...</p><p class="loading-subtext">Crunching the numbers on love</p>';
     document.body.appendChild(overlay);
 }
 
@@ -183,10 +229,10 @@ function hideLoading() {
     if (el) el.remove();
 }
 
-// Animate number counting
+// Animate number
 function animateNumber(el, target) {
     var current = 0;
-    var step = Math.ceil(target / 60);
+    var step = Math.ceil(target / 80);
     var interval = setInterval(function() {
         current += step;
         if (current >= target) {
@@ -194,10 +240,10 @@ function animateNumber(el, target) {
             clearInterval(interval);
         }
         el.textContent = current;
-    }, 25);
+    }, 20);
 }
 
-// Main form handler
+// Form submit
 document.getElementById('matchForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
@@ -205,8 +251,6 @@ document.getElementById('matchForm').addEventListener('submit', function(e) {
     var name2 = document.getElementById('name2').value.trim();
     var dob1 = document.getElementById('dob1').value;
     var dob2 = document.getElementById('dob2').value;
-    var z1 = document.getElementById('zodiac1').value;
-    var z2 = document.getElementById('zodiac2').value;
     var p1 = document.getElementById('personality1').value;
     var p2 = document.getElementById('personality2').value;
     var l1 = document.getElementById('love1').value;
@@ -215,18 +259,20 @@ document.getElementById('matchForm').addEventListener('submit', function(e) {
     var i2 = document.getElementById('interest2').value;
     var v1 = document.getElementById('values1').value;
     var v2 = document.getElementById('values2').value;
+    var c1 = document.getElementById('conflict1').value;
+    var c2 = document.getElementById('conflict2').value;
 
     // Calculate scores
-    var sZodiac = zodiacCompat[z1] ? zodiacCompat[z1][z2] || 50 : 50;
     var sPersonality = personalityScore(p1, p2);
     var sLove = loveScore(l1, l2);
     var sInterest = interestScore(i1, i2);
     var sValues = valuesScore(v1, v2);
+    var sConflict = conflictScore(c1, c2);
     var sName = nameChemistry(name1, name2);
     var ageFactor = ageGapFactor(dob1, dob2);
 
     // Weighted total
-    var raw = (sZodiac * 0.2) + (sPersonality * 0.15) + (sLove * 0.2) + (sInterest * 0.15) + (sValues * 0.2) + (sName * 0.1);
+    var raw = (sPersonality * 0.2) + (sLove * 0.2) + (sInterest * 0.15) + (sValues * 0.2) + (sConflict * 0.15) + (sName * 0.1);
     var total = Math.round(raw * ageFactor);
     total = Math.max(12, Math.min(99, total));
 
@@ -235,7 +281,6 @@ document.getElementById('matchForm').addEventListener('submit', function(e) {
     setTimeout(function() {
         hideLoading();
 
-        // Hide form, show results
         document.getElementById('matchForm').style.display = 'none';
         var results = document.getElementById('results');
         results.classList.remove('hidden');
@@ -243,24 +288,28 @@ document.getElementById('matchForm').addEventListener('submit', function(e) {
         // Title
         document.getElementById('resultsTitle').textContent = name1 + ' & ' + name2;
 
-        // Ring animation
-        var circumference = 2 * Math.PI * 85; // ~534
+        // Ring
+        var circumference = 2 * Math.PI * 85;
         var offset = circumference - (total / 100) * circumference;
         document.getElementById('ringFill').style.strokeDashoffset = offset;
+        document.getElementById('ringGlow').style.opacity = '1';
         animateNumber(document.getElementById('ringPercent'), total);
+
+        // Verdict
+        document.getElementById('verdict').textContent = getVerdict(total, name1, name2);
 
         // Breakdown bars
         function setBar(barId, valId, score) {
             setTimeout(function() {
                 document.getElementById(barId).style.width = score + '%';
                 document.getElementById(valId).textContent = score + '%';
-            }, 300);
+            }, 400);
         }
-        setBar('barZodiac', 'valZodiac', sZodiac);
         setBar('barPersonality', 'valPersonality', sPersonality);
         setBar('barLove', 'valLove', sLove);
         setBar('barInterest', 'valInterest', sInterest);
         setBar('barValues', 'valValues', sValues);
+        setBar('barConflict', 'valConflict', sConflict);
 
         // Predictions
         var pred = getPrediction(total);
@@ -270,9 +319,25 @@ document.getElementById('matchForm').addEventListener('submit', function(e) {
         document.getElementById('predDuration').textContent = pred.duration;
         document.getElementById('predAdvice').textContent = pred.advice;
 
-        // Scroll to top
         window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 2500);
+    }, 3000);
+});
+
+// Share button
+document.getElementById('btnShare').addEventListener('click', function() {
+    var name1 = document.getElementById('resultsTitle').textContent;
+    var percent = document.getElementById('ringPercent').textContent;
+    var text = 'I just tested my love compatibility on Love Match! ' + name1 + ' got ' + percent + '% compatibility. Try it yourself!';
+
+    if (navigator.share) {
+        navigator.share({ title: 'Love Match Results', text: text });
+    } else {
+        navigator.clipboard.writeText(text).then(function() {
+            var btn = document.getElementById('btnShare');
+            btn.textContent = 'Copied!';
+            setTimeout(function() { btn.textContent = 'Share Results'; }, 2000);
+        });
+    }
 });
 
 // Retry button
@@ -281,12 +346,11 @@ document.getElementById('btnRetry').addEventListener('click', function() {
     document.getElementById('matchForm').style.display = '';
     document.getElementById('matchForm').reset();
 
-    // Reset ring
     document.getElementById('ringFill').style.strokeDashoffset = '534';
     document.getElementById('ringPercent').textContent = '0';
+    document.getElementById('ringGlow').style.opacity = '0';
 
-    // Reset bars
-    ['barZodiac', 'barPersonality', 'barLove', 'barInterest', 'barValues'].forEach(function(id) {
+    ['barPersonality', 'barLove', 'barInterest', 'barValues', 'barConflict'].forEach(function(id) {
         document.getElementById(id).style.width = '0%';
     });
 

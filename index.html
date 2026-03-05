@@ -3,18 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Love Match - Compatibility Calculator</title>
+    <title>Love Match - Are You Meant To Be?</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="bg-hearts" id="bgHearts"></div>
+    <canvas id="particleCanvas"></canvas>
 
     <div class="container">
         <header>
-            <h1>Love Match</h1>
-            <p class="tagline">Find out if you're meant to be</p>
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" width="40" height="40">
+                    <defs>
+                        <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ff6b9d"/>
+                            <stop offset="100%" stop-color="#c44dff"/>
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                    2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
+                    14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
+                    6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <h1>Love<span>Match</span></h1>
+            <p class="tagline">Discover your compatibility. Predict your future together.</p>
         </header>
 
         <!-- FORM -->
@@ -22,27 +36,32 @@
             <div class="form-columns">
                 <!-- Person 1 -->
                 <div class="person-card person-1">
+                    <div class="card-glow"></div>
+                    <div class="avatar-circle">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="rgba(255,107,157,0.8)">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
                     <h2>You</h2>
                     <div class="field">
                         <label for="name1">Name</label>
-                        <input type="text" id="name1" required placeholder="Your name">
+                        <input type="text" id="name1" required placeholder="Enter your name">
                     </div>
                     <div class="field">
                         <label for="dob1">Date of Birth</label>
                         <input type="date" id="dob1" required>
                     </div>
                     <div class="field">
-                        <label for="zodiac1">Zodiac Sign</label>
-                        <select id="zodiac1" required>
+                        <label for="gender1">Gender</label>
+                        <select id="gender1" required>
                             <option value="">Select...</option>
-                            <option>Aries</option><option>Taurus</option><option>Gemini</option>
-                            <option>Cancer</option><option>Leo</option><option>Virgo</option>
-                            <option>Libra</option><option>Scorpio</option><option>Sagittarius</option>
-                            <option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Non-binary</option>
                         </select>
                     </div>
                     <div class="field">
-                        <label for="personality1">Personality</label>
+                        <label for="personality1">Personality Type</label>
                         <select id="personality1" required>
                             <option value="">Select...</option>
                             <option>Introvert</option>
@@ -76,7 +95,7 @@
                         </select>
                     </div>
                     <div class="field">
-                        <label for="values1">Top Value</label>
+                        <label for="values1">Top Value in Life</label>
                         <select id="values1" required>
                             <option value="">Select...</option>
                             <option>Family</option>
@@ -85,43 +104,62 @@
                             <option>Loyalty</option>
                             <option>Adventure</option>
                             <option>Stability</option>
+                            <option>Church</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="conflict1">Conflict Style</label>
+                        <select id="conflict1" required>
+                            <option value="">Select...</option>
+                            <option>Talk it out</option>
+                            <option>Need space first</option>
+                            <option>Avoid conflict</option>
+                            <option>Compromise quickly</option>
                         </select>
                     </div>
                 </div>
 
                 <!-- Heart divider -->
                 <div class="heart-divider">
-                    <svg viewBox="0 0 24 24" width="48" height="48" fill="#e74c6f">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
-                        2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
-                        14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
-                        6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
+                    <div class="heart-pulse">
+                        <svg viewBox="0 0 24 24" width="52" height="52">
+                            <path fill="url(#heartGrad)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                            2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
+                            14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
+                            6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <span class="vs-text">VS</span>
                 </div>
 
                 <!-- Person 2 -->
                 <div class="person-card person-2">
+                    <div class="card-glow"></div>
+                    <div class="avatar-circle avatar-2">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="rgba(196,77,255,0.8)">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
                     <h2>Your Crush</h2>
                     <div class="field">
                         <label for="name2">Name</label>
-                        <input type="text" id="name2" required placeholder="Their name">
+                        <input type="text" id="name2" required placeholder="Enter their name">
                     </div>
                     <div class="field">
                         <label for="dob2">Date of Birth</label>
                         <input type="date" id="dob2" required>
                     </div>
                     <div class="field">
-                        <label for="zodiac2">Zodiac Sign</label>
-                        <select id="zodiac2" required>
+                        <label for="gender2">Gender</label>
+                        <select id="gender2" required>
                             <option value="">Select...</option>
-                            <option>Aries</option><option>Taurus</option><option>Gemini</option>
-                            <option>Cancer</option><option>Leo</option><option>Virgo</option>
-                            <option>Libra</option><option>Scorpio</option><option>Sagittarius</option>
-                            <option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Non-binary</option>
                         </select>
                     </div>
                     <div class="field">
-                        <label for="personality2">Personality</label>
+                        <label for="personality2">Personality Type</label>
                         <select id="personality2" required>
                             <option value="">Select...</option>
                             <option>Introvert</option>
@@ -155,7 +193,7 @@
                         </select>
                     </div>
                     <div class="field">
-                        <label for="values2">Top Value</label>
+                        <label for="values2">Top Value in Life</label>
                         <select id="values2" required>
                             <option value="">Select...</option>
                             <option>Family</option>
@@ -164,29 +202,53 @@
                             <option>Loyalty</option>
                             <option>Adventure</option>
                             <option>Stability</option>
+                            <option>Church</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="conflict2">Conflict Style</label>
+                        <select id="conflict2" required>
+                            <option value="">Select...</option>
+                            <option>Talk it out</option>
+                            <option>Need space first</option>
+                            <option>Avoid conflict</option>
+                            <option>Compromise quickly</option>
                         </select>
                     </div>
                 </div>
             </div>
 
             <button type="submit" class="btn-calculate">
-                <span>Calculate Compatibility</span>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
-                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
-                    2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
-                    14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
-                    6.86-8.55 11.54L12 21.35z"/>
-                </svg>
+                <span class="btn-text">Calculate Compatibility</span>
+                <span class="btn-icon">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="white">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+                        2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81
+                        14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4
+                        6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </span>
             </button>
         </form>
 
         <!-- RESULTS -->
         <div id="results" class="results-section hidden">
-            <h2 class="results-title" id="resultsTitle"></h2>
+            <div class="results-header">
+                <h2 class="results-title" id="resultsTitle"></h2>
+                <p class="results-subtitle">Your compatibility report is ready</p>
+            </div>
 
             <!-- Percentage Ring -->
             <div class="ring-container">
+                <div class="ring-glow" id="ringGlow"></div>
                 <svg class="ring" viewBox="0 0 200 200">
+                    <defs>
+                        <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ff6b9d"/>
+                            <stop offset="50%" stop-color="#c44dff"/>
+                            <stop offset="100%" stop-color="#ff6b9d"/>
+                        </linearGradient>
+                    </defs>
                     <circle cx="100" cy="100" r="85" class="ring-bg"/>
                     <circle cx="100" cy="100" r="85" class="ring-fill" id="ringFill"
                         stroke-dasharray="534" stroke-dashoffset="534"/>
@@ -197,55 +259,69 @@
                 </div>
             </div>
 
+            <p class="verdict" id="verdict"></p>
+
             <!-- Breakdown -->
             <div class="breakdown">
-                <div class="breakdown-item">
-                    <span class="breakdown-label">Zodiac Chemistry</span>
-                    <div class="bar"><div class="bar-fill" id="barZodiac"></div></div>
-                    <span class="breakdown-val" id="valZodiac"></span>
-                </div>
+                <h3 class="section-title">Compatibility Breakdown</h3>
                 <div class="breakdown-item">
                     <span class="breakdown-label">Personality Fit</span>
-                    <div class="bar"><div class="bar-fill" id="barPersonality"></div></div>
+                    <div class="bar"><div class="bar-fill bar-pink" id="barPersonality"></div></div>
                     <span class="breakdown-val" id="valPersonality"></span>
                 </div>
                 <div class="breakdown-item">
                     <span class="breakdown-label">Love Language</span>
-                    <div class="bar"><div class="bar-fill" id="barLove"></div></div>
+                    <div class="bar"><div class="bar-fill bar-purple" id="barLove"></div></div>
                     <span class="breakdown-val" id="valLove"></span>
                 </div>
                 <div class="breakdown-item">
                     <span class="breakdown-label">Shared Interests</span>
-                    <div class="bar"><div class="bar-fill" id="barInterest"></div></div>
+                    <div class="bar"><div class="bar-fill bar-blue" id="barInterest"></div></div>
                     <span class="breakdown-val" id="valInterest"></span>
                 </div>
                 <div class="breakdown-item">
                     <span class="breakdown-label">Core Values</span>
-                    <div class="bar"><div class="bar-fill" id="barValues"></div></div>
+                    <div class="bar"><div class="bar-fill bar-teal" id="barValues"></div></div>
                     <span class="breakdown-val" id="valValues"></span>
+                </div>
+                <div class="breakdown-item">
+                    <span class="breakdown-label">Conflict Handling</span>
+                    <div class="bar"><div class="bar-fill bar-orange" id="barConflict"></div></div>
+                    <span class="breakdown-val" id="valConflict"></span>
                 </div>
             </div>
 
             <!-- Prediction Cards -->
             <div class="prediction-cards">
-                <div class="pred-card">
-                    <div class="pred-icon" id="predIcon"></div>
+                <div class="pred-card pred-outcome">
+                    <div class="pred-badge" id="predIcon"></div>
                     <h3 id="predOutcome"></h3>
                     <p id="predDescription"></p>
                 </div>
-                <div class="pred-card">
-                    <div class="pred-icon">&#9200;</div>
-                    <h3>Relationship Duration</h3>
+                <div class="pred-card pred-duration">
+                    <div class="pred-badge pred-badge-blue">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                        </svg>
+                    </div>
+                    <h3>Relationship Timeline</h3>
                     <p id="predDuration"></p>
                 </div>
-                <div class="pred-card">
-                    <div class="pred-icon">&#128172;</div>
-                    <h3>Advice</h3>
+                <div class="pred-card pred-advice">
+                    <div class="pred-badge pred-badge-purple">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="white">
+                            <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Love Advice</h3>
                     <p id="predAdvice"></p>
                 </div>
             </div>
 
-            <button class="btn-retry" id="btnRetry">Try Another Match</button>
+            <div class="share-section">
+                <button class="btn-share" id="btnShare">Share Results</button>
+                <button class="btn-retry" id="btnRetry">Try Another Match</button>
+            </div>
         </div>
 
         <footer>
